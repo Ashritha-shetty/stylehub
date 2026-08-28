@@ -213,7 +213,7 @@ Future versions could include:
 
 ## 👨‍💻 Author
 
-**Ranjith A. Shetty**
+**Ashritha Shetty**
 
 ### 📌 Project
 
