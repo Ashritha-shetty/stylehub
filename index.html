@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StyleHub - Fashion & Apparel</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- StyleHub CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================
+     HEADER
+     ========================================= -->
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fas fa-shirt"></i>
+        StyleHub
+    </div>
+
+    <button
+        class="menu-btn"
+        onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav id="navbar">
+
+        <a href="#home">
+            <i class="fas fa-home"></i>
+            Home
+        </a>
+
+        <a href="#products">
+            <i class="fas fa-store"></i>
+            Products
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+        <button
+            type="button"
+            onclick="showAccount()">
+            <i class="fas fa-user"></i>
+            Account
+        </button>
+
+        <button
+            type="button"
+            onclick="openOrderTracking()">
+            <i class="fas fa-truck"></i>
+            Track Order
+        </button>
+
+        <button
+            type="button"
+            onclick="showWishlist()">
+            <i class="fas fa-heart"></i>
+            Wishlist
+            <span id="wishlistCount">0</span>
+        </button>
+
+        <button
+            type="button"
+            onclick="openCart()">
+            <i class="fas fa-shopping-bag"></i>
+            Cart
+            <span id="cartCount">0</span>
+        </button>
+
+        <button
+            type="button"
+            onclick="openSearch()">
+            <i class="fas fa-search"></i>
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================
+     HOME
+     ========================================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p>WELCOME TO STYLEHUB</p>
+
+        <h1>
+            Fashion That
+            <span>Defines You</span>
+        </h1>
+
+        <p>
+            Discover stylish clothing, footwear
+            and accessories for everyone.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="document.getElementById('products').scrollIntoView({
+                behavior:'smooth'
+            })">
+            Shop Now
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CATEGORIES
+     ========================================= -->
+
+<section class="categories">
+
+    <div class="section-title">
+
+        <p>SHOP BY CATEGORY</p>
+
+        <h2>Find Your Style</h2>
+
+    </div>
+
+    <div class="category-grid">
+
+        <button
+            onclick="filterCategory('Women')">
+            <i class="fas fa-female"></i>
+            Women
+        </button>
+
+        <button
+            onclick="filterCategory('Men')">
+            <i class="fas fa-male"></i>
+            Men
+        </button>
+
+        <button
+            onclick="filterCategory('Kids')">
+            <i class="fas fa-child"></i>
+            Kids
+        </button>
+
+        <button
+            onclick="filterCategory('Footwear')">
+            <i class="fas fa-shoe-prints"></i>
+            Footwear
+        </button>
+
+        <button
+            onclick="filterCategory('Accessories')">
+            <i class="fas fa-bag-shopping"></i>
+            Accessories
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PRODUCTS
+     ========================================= -->
+
+<section id="products" class="products-section">
+
+    <div class="section-title">
+
+        <p>OUR COLLECTION</p>
+
+        <h2>Latest Products</h2>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+        <select id="categoryFilter"
+                onchange="applyFilters()">
+
+            <option value="All">
+                All Categories
+            </option>
+
+            <option value="Women">
+                Women
+            </option>
+
+            <option value="Men">
+                Men
+            </option>
+
+            <option value="Kids">
+                Kids
+            </option>
+
+            <option value="Dresses & Gowns">
+                Dresses & Gowns
+            </option>
+
+            <option value="Tops & Blouses">
+                Tops & Blouses
+            </option>
+
+            <option value="Jeans & Trousers">
+                Jeans & Trousers
+            </option>
+
+            <option value="Shirts & T-Shirts">
+                Shirts & T-Shirts
+            </option>
+
+            <option value="Footwear">
+                Footwear
+            </option>
+
+            <option value="Accessories">
+                Accessories
+            </option>
+
+            <option value="Suits & Blazers">
+                Suits & Blazers
+            </option>
+
+        </select>
+
+
+        <select id="sizeFilter"
+                onchange="applyFilters()">
+
+            <option value="All">
+                All Sizes
+            </option>
+
+            <option value="S">S</option>
+
+            <option value="M">M</option>
+
+            <option value="L">L</option>
+
+            <option value="XL">XL</option>
+
+        </select>
+
+
+        <select id="colorFilter"
+                onchange="applyFilters()">
+
+            <option value="All">
+                All Colors
+            </option>
+
+            <option value="Black">
+                Black
+            </option>
+
+            <option value="White">
+                White
+            </option>
+
+            <option value="Pink">
+                Pink
+            </option>
+
+            <option value="Blue">
+                Blue
+            </option>
+
+            <option value="Green">
+                Green
+            </option>
+
+            <option value="Gold">
+                Gold
+            </option>
+
+        </select>
+
+
+        <select id="priceFilter"
+                onchange="applyFilters()">
+
+            <option value="All">
+                All Prices
+            </option>
+
+            <option value="0-1000">
+                Under ₹1,000
+            </option>
+
+            <option value="1000-2000">
+                ₹1,000 - ₹2,000
+            </option>
+
+            <option value="2000-5000">
+                ₹2,000 - ₹5,000
+            </option>
+
+            <option value="5000-10000">
+                Above ₹5,000
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    <div
+        id="productGrid"
+        class="product-grid">
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     ABOUT
+     ========================================= -->
+
+<section id="about" class="about-section">
+
+    <div class="section-title">
+
+        <p>ABOUT US</p>
+
+        <h2>Welcome to StyleHub</h2>
+
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            StyleHub is a modern fashion and apparel
+            e-commerce platform where you can discover
+            stylish clothing, footwear and accessories.
+        </p>
+
+        <p>
+            We make shopping simple, convenient and
+            enjoyable for everyone.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CONTACT
+     ========================================= -->
+
+<section id="contact" class="contact-section">
+
+    <div class="section-title">
+
+        <p>GET IN TOUCH</p>
+
+        <h2>Contact Us</h2>
+
+    </div>
+
+    <form
+        class="contact-form"
+        onsubmit="submitContact(event)">
+
+        <input
+            type="text"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            placeholder="Your Email"
+            required
+        >
+
+        <textarea
+            placeholder="Your Message"
+            rows="5"
+            required></textarea>
+
+        <button
+            type="submit"
+            class="primary-btn">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================
+     SEARCH MODAL
+     ========================================= -->
+
+<div id="searchBox"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeSearch()">
+            &times;
+        </button>
+
+        <h2>
+            <i class="fas fa-search"></i>
+            Search Products
+        </h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for dresses, shoes..."
+            oninput="searchProducts()"
+        >
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     PRODUCT DETAILS MODAL
+     ========================================= -->
+
+<div id="productModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeProductModal()">
+            &times;
+        </button>
+
+        <div id="productModalContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     CART MODAL
+     ========================================= -->
+
+<div id="cartModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeCart()">
+            &times;
+        </button>
+
+        <h2>
+            <i class="fas fa-shopping-bag"></i>
+            Your Cart
+        </h2>
+
+        <div id="cartItems"></div>
+
+
+        <div class="cart-summary">
+
+            <p>
+                Subtotal:
+                <strong id="cartSubtotal">
+                    ₹0
+                </strong>
+            </p>
+
+            <p>
+                Delivery:
+                <strong id="cartDelivery">
+                    ₹0
+                </strong>
+            </p>
+
+            <p>
+                Total:
+                <strong id="cartTotal">
+                    ₹0
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- COUPON -->
+
+        <div class="coupon-box">
+
+            <input
+                type="text"
+                id="couponInput"
+                placeholder="Coupon code"
+            >
+
+            <button
+                type="button"
+                onclick="applyCoupon()">
+                Apply
+            </button>
+
+            <p id="couponMessage"></p>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="primary-btn"
+            onclick="openCheckout()">
+
+            Proceed to Checkout
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     CHECKOUT MODAL
+     ========================================= -->
+
+<div id="checkoutModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeCheckout()">
+            &times;
+        </button>
+
+        <h2>
+            <i class="fas fa-credit-card"></i>
+            Checkout
+        </h2>
+
+
+        <form
+            onsubmit="placeOrder(event)">
+
+            <input
+                type="text"
+                placeholder="Full Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="tel"
+                placeholder="Phone Number"
+                required
+            >
+
+            <textarea
+                placeholder="Delivery Address"
+                rows="4"
+                required></textarea>
+
+
+            <select required>
+
+                <option value="">
+                    Select Payment Method
+                </option>
+
+                <option value="cod">
+                    Cash on Delivery
+                </option>
+
+                <option value="card">
+                    Card
+                </option>
+
+                <option value="upi">
+                    UPI
+                </option>
+
+            </select>
+
+
+            <h3>
+                Order Total:
+                <span id="checkoutTotal">
+                    ₹0
+                </span>
+            </h3>
+
+
+            <button
+                type="submit"
+                class="primary-btn">
+
+                <i class="fas fa-check"></i>
+                Place Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     ACCOUNT MODAL
+     ========================================= -->
+
+<div id="accountModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeAccount()">
+            &times;
+        </button>
+
+        <div id="accountContent">
+
+            <div class="account-header">
+
+                <i class="far fa-user-circle"></i>
+
+                <h2>
+                    Welcome Back
+                </h2>
+
+                <p>
+                    Login to your StyleHub account.
+                </p>
+
+            </div>
+
+
+            <form
+                onsubmit="loginUser(event)">
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <button
+                    type="button"
+                    onclick="showRegister()">
+
+                    Register
+
+                </button>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     ORDER TRACKING MODAL
+     ========================================= -->
+
+<div id="orderTrackingModal"
+     class="modal">
+
+    <div class="modal-content order-tracking-modal">
+
+        <button
+            class="close-btn"
+            onclick="closeOrderTracking()">
+            &times;
+        </button>
+
+
+        <div class="account-header">
+
+            <i class="fas fa-truck"></i>
+
+            <h2>
+                Track Your Order
+            </h2>
+
+            <p>
+                Track your StyleHub orders
+            </p>
+
+        </div>
+
+
+        <div id="orderTrackingContent">
+
+            <div
+                style="
+                    text-align:center;
+                    padding:30px;
+                ">
+
+                <i
+                    class="fas fa-box-open"
+                    style="font-size:45px;">
+                </i>
+
+                <h3>
+                    No Orders Yet
+                </h3>
+
+                <p>
+                    Your placed orders
+                    will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     NEWSLETTER
+     ========================================= -->
+
+<section class="newsletter">
+
+    <div class="section-title">
+
+        <h2>
+            Stay Updated
+        </h2>
+
+        <p>
+            Subscribe for new collections
+            and offers.
+        </p>
+
+    </div>
+
+
+    <form
+        onsubmit="subscribeNewsletter(event)">
+
+        <input
+            type="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <button
+            type="submit"
+            class="primary-btn">
+
+            Subscribe
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+     ========================================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                <i class="fas fa-shirt"></i>
+                StyleHub
+            </h3>
+
+            <p>
+                Fashion for everyone.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>Quick Links</h4>
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#products">
+                Products
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Customer Service</h4>
+
+            <button
+                onclick="openOrderTracking()">
+
+                Track Order
+
+            </button>
+
+            <button
+                onclick="openCart()">
+
+                Shopping Cart
+
+            </button>
+
+            <button
+                onclick="showAccount()">
+
+                My Account
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <p class="copyright">
+
+        © 2026 StyleHub.
+        All Rights Reserved.
+
+    </p>
+
+</footer>
+
+
+<!-- =========================================
+     TOAST
+     ========================================= -->
+
+<div id="toast"
+     class="toast">
+
+    <span id="toastMessage"></span>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+     ========================================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
